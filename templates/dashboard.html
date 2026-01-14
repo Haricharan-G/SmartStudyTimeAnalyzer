@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Study Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Study Analysis Dashboard</h1>
+        <p>Visual overview of your study habits</p>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="chart-grid">
+        <div class="card">
+            <h3>📊 Time per Subject</h3>
+            <canvas id="subjectChart"></canvas>
+        </div>
+
+        <div class="card">
+            <h3>⏰ Study Time by Day Period</h3>
+            <canvas id="timeChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="card">
+        <h3>Study Sessions</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Duration (min)</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in sessions %}
+                <tr>
+                    <td>{{ s.subject }}</td>
+                    <td>{{ s.duration }}</td>
+                    <td>{{ s.date }}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <a href="/edit/{{ s.id }}">
+                                <button class="primary-btn small-btn">Edit</button>
+                            </a>
+                            <button class="delete-btn small-btn"
+                                onclick="confirmDelete('/delete/{{ s.id }}')">
+                                Delete
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="/">⬅ Add Another Session</a>
+
+</div>
+
+<!-- Backend data -->
+<script id="subject-data" type="application/json">
+{{ subject_data | tojson }}
+</script>
+
+<script id="time-data" type="application/json">
+{{ time_slots | tojson }}
+</script>
+
+<!-- Charts Script -->
+<script>
+    // ---------- SUBJECT CHART (SAFE) ----------
+    const rawSubjectData = JSON.parse(
+        document.getElementById("subject-data").textContent
+    );
+
+    // Filter invalid / empty keys
+    const subjectLabels = Object.keys(rawSubjectData).filter(
+        key => key && key !== "undefined"
+    );
+
+    const subjectValues = subjectLabels.map(
+        key => rawSubjectData[key]
+    );
+
+    const subjectCtx = document.getElementById("subjectChart");
+
+    if (subjectLabels.length > 0) {
+        new Chart(subjectCtx, {
+            type: "bar",
+            data: {
+                labels: subjectLabels,
+                datasets: [{
+                    label: "Minutes Studied",
+                    data: subjectValues,
+                    backgroundColor: "#74b9ff"
+                }]
+            },
+            options: {
+                responsive: true,
+                animation: {
+                    duration: 1200,
+                    easing: "easeOutQuart"
+                }
+            }
+        });
+    }
+
+    // ---------- TIME SLOT CHART ----------
+    const timeData = JSON.parse(
+        document.getElementById("time-data").textContent
+    );
+
+    const timeCtx = document.getElementById("timeChart");
+
+    new Chart(timeCtx, {
+        type: "pie",
+        data: {
+            labels: Object.keys(timeData),
+            datasets: [{
+                data: Object.values(timeData),
+                backgroundColor: [
+                    "#4f46e5",
+                    "#22c55e",
+                    "#f59e0b",
+                    "#ef4444"
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            animation: {
+                animateScale: true,
+                duration: 1200
+            }
+        }
+    });
+</script>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

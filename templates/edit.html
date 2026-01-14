@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Session</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Edit Study Session</h1>
+    </div>
+
+    <div class="form-card">
+        <form method="POST">
+            <input type="text" name="subject"
+                   value="{{ session.subject }}" required>
+            <input type="number" name="duration" min="1" step="1"
+                   value="{{ session.duration }}" required>
+            <button class="primary-btn">Update Session</button>
+        </form>
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

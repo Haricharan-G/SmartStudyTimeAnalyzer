@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Study Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+    <h1>Smart Study Time Analyzer</h1>
+    <p>Understand your study habits with visual analytics</p>
+    </div>
+
+
+    <div class="form-card">
+        <form method="POST">
+            <input type="text" name="subject" placeholder="Subject" required>
+            <input type="number" name="duration" min="1" step="1"
+                   placeholder="Duration (minutes)" required>
+            <button class="primary-btn">Save Session</button>
+        </form>
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
